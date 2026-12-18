@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elly 老師的畫畫教學園地</title>
+<meta name="description" content="Elly 老師的畫畫教學園地：196 件學員作品，油畫、素描、色鉛筆、水彩、粉彩、速寫。逐夢藝術工作室、慈濟大學社教中心素描班與油畫班。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="stamp">學員作品展</div>
+  <p class="kicker">ELLY PAINT STUDIO</p>
+  <h1>Elly 老師的<br>畫畫教學園地</h1>
+  <p class="sub">一本學員們一起畫出來的手帳 —— 每幅作品都是一張貼進來的拍立得。</p>
+  <div class="stats" id="stats"></div>
+  <nav class="hero-nav">
+    <a href="#works">看作品</a><a href="#course">課程資訊</a><a href="#about">關於老師</a>
+    <button id="randomBtn" type="button">隨機翻一頁</button>
+  </nav>
+</header>
+
+<main>
+<section id="works" class="works">
+  <h2><span class="tape-title">作品牆</span></h2>
+  <div class="filters">
+    <div class="washi" id="mediumChips" role="group" aria-label="依媒材篩選"></div>
+    <div class="row">
+      <div class="chips" id="tagChips" role="group" aria-label="依主題篩選"></div>
+    </div>
+    <div class="row tools">
+      <label>學員
+        <select id="studentSel"><option value="">全部學員</option></select>
+      </label>
+      <label>搜尋
+        <input id="search" type="search" placeholder="作品名稱或學員">
+      </label>
+      <label>排序
+        <select id="sortSel">
+          <option value="new">最新在前</option>
+          <option value="old">最早在前</option>
+          <option value="title">依名稱</option>
+          <option value="student">依學員</option>
+        </select>
+      </label>
+      <span id="count" class="count"></span>
+    </div>
+  </div>
+  <div id="grid" class="grid"></div>
+  <p id="empty" class="empty" hidden>這一頁還沒有作品，換個篩選試試。</p>
+  <button id="moreBtn" type="button" class="more">翻下一頁（顯示更多）</button>
+</section>
+
+<section id="course" class="note">
+  <h2><span class="tape-title teal">課程資訊</span></h2>
+  <div class="note-card">
+    <p><strong>逐夢藝術工作室</strong>（畫室）</p>
+    <ul>
+      <li>上課時間：每週六 上午 9:30～11:30／下午 1:30～3:30</li>
+      <li>報名電話：<a href="tel:0912145792">0912-145-792</a></li>
+    </ul>
+    <p><strong>花蓮慈濟大學社會教育推廣中心</strong></p>
+    <ul>
+      <li>素描班：每週二 晚上 7:00～9:00</li>
+      <li>油畫班：每週三 晚上 7:00～9:00</li>
+    </ul>
+    <p class="small">課程時間以最新公告為準，報名前請先來電確認。</p>
+  </div>
+</section>
+
+<section id="about" class="note">
+  <h2><span class="tape-title pink">關於老師</span></h2>
+  <div class="about-flex">
+    <figure class="polaroid about-photo">
+      <img src="images/author.jpg" alt="Elly 老師">
+      <figcaption>Elly 老師</figcaption>
+    </figure>
+    <div class="note-card">
+      <p>哈囉～我是 Elly 老師，目前擔任：</p>
+      <ul>
+        <li>逐夢藝術工作室美術老師</li>
+        <li>花蓮慈濟大學社會教育推廣中心「素描班」和「油畫班」講師</li>
+      </ul>
+      <p>展覽紀錄：</p>
+      <ul>
+        <li>2020 慈大社教中心素描油畫班成果展</li>
+        <li>2020 愜・藝 西畫藝術師生聯展</li>
+        <li>2021 何湘菱西畫藝術展</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Elly 老師的畫畫教學園地 · 學員作品手帳</p>
+  <p class="small">舊網站仍保留在 <a href="https://ellypaint.github.io/">ellypaint.github.io</a></p>
+</footer>
+
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="作品放大">
+  <button class="lb-close" type="button" aria-label="關閉">✕</button>
+  <button class="lb-prev" type="button" aria-label="上一幅">‹</button>
+  <figure class="polaroid lb-card">
+    <img id="lbImg" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <button class="lb-next" type="button" aria-label="下一幅">›</button>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
