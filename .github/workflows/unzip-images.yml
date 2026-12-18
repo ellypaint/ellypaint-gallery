@@ -1,0 +1,21 @@
+name: Unzip images
+on:
+  push:
+    paths: ["elly-images.zip"]
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and commit
+        run: |
+          unzip -o elly-images.zip
+          rm elly-images.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images
+          git add -u
+          git commit -m "Add artwork images"
+          git push
